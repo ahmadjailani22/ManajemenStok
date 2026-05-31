@@ -8,6 +8,7 @@ use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\BarangMasukController;
 use App\Http\Controllers\BarangKeluarController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\UserController;   
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -37,4 +38,10 @@ Route::middleware('auth')->group(function () {
     Route::get('laporan/stok', [LaporanController::class, 'index'])->name('laporan.stok');
     Route::get('laporan/stok/export-excel', [LaporanController::class, 'exportStokExcel'])->name('laporan.stok.excel');
     Route::get('laporan/stok/export-pdf', [LaporanController::class, 'exportStokPdf'])->name('laporan.stok.pdf');
+});
+
+route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::resource('user', UserController::class);
+    Route::patch('user/{user}/reset-password', [UserController::class, 'resetPassword'])
+        ->name('user.resetPassword');
 });

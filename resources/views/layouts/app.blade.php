@@ -126,6 +126,17 @@
                             </a>
                         </li>
 
+                        @if(Auth::user()->role === 'admin')
+                        <li class="nav-header">PENGATURAN</li>
+                        <li class="nav-item">
+                            <a href="{{ route('user.index') }}"
+                            class="nav-link {{ request()->routeIs('user.*') ? 'active' : '' }}">
+                                <i class="nav-icon fas fa-users"></i>
+                                <p>Manajemen User</p>
+                            </a>
+                        </li>
+                        @endif
+
                     </ul>
                 </nav>
             </div>
